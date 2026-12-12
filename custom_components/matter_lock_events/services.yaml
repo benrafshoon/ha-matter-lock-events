@@ -1,0 +1,3 @@
+refresh_users:
+  name: Refresh lock users
+  description: Query GetUser on all Matter DoorLock devices to refresh cached user names and slots.

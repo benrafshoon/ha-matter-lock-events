@@ -1,0 +1,25 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Matter Lock Events",
+        "description": "Listens to Matter DoorLock events and exposes detailed lock/unlock activity."
+      }
+    },
+    "abort": {
+      "already_configured": "Matter Lock Events is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Lock User Display Names",
+        "description": "Set custom display names for lock users. Leave blank to keep the user's current name."
+      }
+    },
+    "abort": {
+      "not_loaded": "Matter Lock Events is not currently loaded.",
+      "no_users_found": "No user slots were found on your Matter lock."
+    }
+  }
+}
