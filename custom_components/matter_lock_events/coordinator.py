@@ -416,18 +416,10 @@ class MatterLockEventsManager:
         node_id: int,
         operation_source: str,
         fabric_index: int | None,
-        source_node: int | None,
     ) -> str | None:
         """Resolve which controller/ecosystem sent a Remote lock operation."""
         if operation_source != "Remote":
             return None
-        server_info = self.matter_client.server_info
-        if (
-            server_info is not None
-            and source_node is not None
-            and int(source_node) == int(server_info.controller_node_id)
-        ):
-            return "Home Assistant"
         if fabric_index is not None:
             fabric = self._fabrics_cache.get(node_id, {}).get(int(fabric_index))
             if fabric and fabric.get("vendor_name"):
@@ -556,7 +548,7 @@ class MatterLockEventsManager:
         source_node = int(source_node_raw) if source_node_raw is not None else None
 
         remote_source = self.resolve_remote_source(
-            node_event.node_id, op_source, fabric_index, source_node
+            node_event.node_id, op_source, fabric_index
         )
         is_home_key = self.is_apple_home_key(
             node_event.node_id, user_index, credential_type
